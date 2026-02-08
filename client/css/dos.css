@@ -1,0 +1,399 @@
+/* BBSImageViewer - DOS Terminal Stylesheet */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap');
+
+:root {
+    --dos-black: #000000;
+    --dos-blue: #0000aa;
+    --dos-green: #00aa00;
+    --dos-cyan: #00aaaa;
+    --dos-red: #aa0000;
+    --dos-magenta: #aa00aa;
+    --dos-brown: #aa5500;
+    --dos-light-gray: #aaaaaa;
+    --dos-dark-gray: #555555;
+    --dos-bright-blue: #5555ff;
+    --dos-bright-green: #55ff55;
+    --dos-bright-cyan: #55ffff;
+    --dos-bright-red: #ff5555;
+    --dos-bright-magenta: #ff55ff;
+    --dos-yellow: #ffff55;
+    --dos-white: #ffffff;
+
+    --bg-primary: var(--dos-blue);
+    --bg-secondary: var(--dos-black);
+    --text-primary: var(--dos-white);
+    --text-highlight: var(--dos-yellow);
+    --text-dim: var(--dos-light-gray);
+    --border-color: var(--dos-bright-cyan);
+
+    --font-dos: 'IBM Plex Mono', 'Consolas', 'Courier New', monospace;
+    --char-width: 8px;
+    --char-height: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--dos-black);
+    color: var(--text-primary);
+    font-family: var(--font-dos);
+    font-size: 14px;
+    line-height: 1;
+    cursor: default;
+    user-select: none;
+}
+
+/* === LAYOUT === */
+
+#app {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- Menu Bar --- */
+
+#menu-bar {
+    display: flex;
+    background: var(--dos-light-gray);
+    color: var(--dos-black);
+    height: 20px;
+    line-height: 20px;
+    padding: 0 4px;
+    flex-shrink: 0;
+    font-size: 13px;
+}
+
+#menu-bar .menu-item {
+    padding: 0 8px;
+    cursor: pointer;
+    position: relative;
+}
+
+#menu-bar .menu-item:hover,
+#menu-bar .menu-item.active {
+    background: var(--dos-black);
+    color: var(--dos-white);
+}
+
+#menu-bar .menu-item .hotkey {
+    color: var(--dos-red);
+    text-decoration: underline;
+}
+
+#menu-bar .menu-item:hover .hotkey,
+#menu-bar .menu-item.active .hotkey {
+    color: var(--dos-bright-red);
+}
+
+/* Dropdown menus */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 20px;
+    left: 0;
+    background: var(--dos-light-gray);
+    color: var(--dos-black);
+    border: 1px solid var(--dos-dark-gray);
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+    min-width: 200px;
+    z-index: 100;
+}
+
+.dropdown-menu.open {
+    display: block;
+}
+
+.dropdown-menu .menu-option {
+    padding: 2px 16px;
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    justify-content: space-between;
+}
+
+.dropdown-menu .menu-option:hover {
+    background: var(--dos-black);
+    color: var(--dos-white);
+}
+
+.dropdown-menu .menu-option .shortcut {
+    margin-left: 24px;
+    color: var(--dos-dark-gray);
+}
+
+.dropdown-menu .menu-option:hover .shortcut {
+    color: var(--dos-light-gray);
+}
+
+.dropdown-menu .separator {
+    border-top: 1px solid var(--dos-dark-gray);
+    margin: 2px 0;
+}
+
+/* --- Main Content Area --- */
+
+#main-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+/* --- Viewport (ANSI art display) --- */
+
+#viewport {
+    flex: 1;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+#ansi-canvas {
+    font-family: var(--font-dos);
+    font-size: 14px;
+    line-height: 1.0;
+    letter-spacing: 0;
+    white-space: pre;
+    background: var(--dos-black);
+    padding: 4px;
+    image-rendering: pixelated;
+}
+
+#ansi-canvas .row {
+    display: block;
+    height: 1em;
+}
+
+#ansi-canvas .cell {
+    display: inline;
+}
+
+/* --- Welcome / Drop Zone --- */
+
+#welcome-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    color: var(--dos-bright-cyan);
+}
+
+#welcome-screen .title {
+    font-size: 18px;
+    color: var(--dos-yellow);
+    margin-bottom: 16px;
+}
+
+#welcome-screen .subtitle {
+    color: var(--dos-light-gray);
+    margin-bottom: 24px;
+}
+
+#welcome-screen .drop-zone {
+    border: 2px dashed var(--dos-bright-cyan);
+    padding: 32px 48px;
+    margin: 16px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+#welcome-screen .drop-zone:hover,
+#welcome-screen .drop-zone.drag-over {
+    border-color: var(--dos-yellow);
+    color: var(--dos-yellow);
+}
+
+#welcome-screen .instructions {
+    color: var(--dos-dark-gray);
+    margin-top: 16px;
+    font-size: 12px;
+}
+
+/* --- Status Bar --- */
+
+#status-bar {
+    display: flex;
+    justify-content: space-between;
+    background: var(--dos-light-gray);
+    color: var(--dos-black);
+    height: 20px;
+    line-height: 20px;
+    padding: 0 8px;
+    flex-shrink: 0;
+    font-size: 13px;
+}
+
+#status-bar .status-section {
+    display: flex;
+    gap: 16px;
+}
+
+#status-bar .status-item {
+    white-space: nowrap;
+}
+
+#status-bar .label {
+    color: var(--dos-dark-gray);
+}
+
+/* --- Dialogs (DOS-style window) --- */
+
+.dialog-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+}
+
+.dialog-overlay.open {
+    display: flex;
+}
+
+.dialog-box {
+    background: var(--dos-light-gray);
+    color: var(--dos-black);
+    border: 2px solid var(--dos-white);
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+    min-width: 320px;
+    max-width: 500px;
+}
+
+.dialog-box .dialog-title {
+    background: var(--dos-blue);
+    color: var(--dos-white);
+    padding: 2px 8px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.dialog-box .dialog-body {
+    padding: 12px 16px;
+}
+
+.dialog-box .dialog-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 16px 12px;
+}
+
+.dos-button {
+    background: var(--dos-light-gray);
+    color: var(--dos-black);
+    border: 2px outset var(--dos-white);
+    padding: 2px 16px;
+    font-family: var(--font-dos);
+    font-size: 13px;
+    cursor: pointer;
+    min-width: 80px;
+    text-align: center;
+}
+
+.dos-button:hover {
+    background: var(--dos-dark-gray);
+    color: var(--dos-white);
+}
+
+.dos-button:active {
+    border-style: inset;
+}
+
+.dos-button.primary {
+    background: var(--dos-blue);
+    color: var(--dos-white);
+}
+
+/* --- File Input (hidden) --- */
+
+#file-input {
+    display: none;
+}
+
+/* --- Scrollbar styling (DOS-like) --- */
+
+#viewport::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+}
+
+#viewport::-webkit-scrollbar-track {
+    background: var(--dos-dark-gray);
+}
+
+#viewport::-webkit-scrollbar-thumb {
+    background: var(--dos-light-gray);
+    border: 1px solid var(--dos-dark-gray);
+}
+
+#viewport::-webkit-scrollbar-corner {
+    background: var(--dos-dark-gray);
+}
+
+/* --- Loading indicator --- */
+
+#loading {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--dos-yellow);
+    font-size: 16px;
+    z-index: 50;
+}
+
+#loading.active {
+    display: block;
+}
+
+/* Blinking cursor effect */
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+.blink {
+    animation: blink 1s step-end infinite;
+}
+
+/* Scanline effect (subtle) */
+#main-area::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 1px,
+        rgba(0, 0, 0, 0.03) 1px,
+        rgba(0, 0, 0, 0.03) 2px
+    );
+    z-index: 10;
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBSImageViewer v1.0</title>
+    <link rel="stylesheet" href="/css/dos.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Menu Bar -->
+        <div id="menu-bar">
+            <div class="menu-item" data-menu="file">
+                <span class="hotkey">F</span>ile
+                <div class="dropdown-menu" id="menu-file">
+                    <div class="menu-option" data-action="open">
+                        Open Image...
+                        <span class="shortcut">Ctrl+O</span>
+                    </div>
+                    <div class="separator"></div>
+                    <div class="menu-option" data-action="close-image">
+                        Close Image
+                    </div>
+                    <div class="separator"></div>
+                    <div class="menu-option" data-action="quit">
+                        Quit
+                        <span class="shortcut">Alt+X</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-menu="view">
+                <span class="hotkey">V</span>iew
+                <div class="dropdown-menu" id="menu-view">
+                    <div class="menu-option" data-action="zoom-in">
+                        Zoom In
+                        <span class="shortcut">+</span>
+                    </div>
+                    <div class="menu-option" data-action="zoom-out">
+                        Zoom Out
+                        <span class="shortcut">-</span>
+                    </div>
+                    <div class="menu-option" data-action="zoom-fit">
+                        Fit to Screen
+                        <span class="shortcut">F5</span>
+                    </div>
+                    <div class="separator"></div>
+                    <div class="menu-option" data-action="toggle-blocks">
+                        Toggle Blocks/ASCII
+                        <span class="shortcut">Tab</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-menu="help">
+                <span class="hotkey">H</span>elp
+                <div class="dropdown-menu" id="menu-help">
+                    <div class="menu-option" data-action="about">
+                        About...
+                    </div>
+                    <div class="menu-option" data-action="keys">
+                        Keyboard Help
+                        <span class="shortcut">F1</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div id="main-area">
+            <!-- Welcome / Drop zone -->
+            <div id="welcome-screen">
+                <div class="title">╔══════════════════════════════════════╗
+║       BBS Image Viewer v1.0          ║
+╚══════════════════════════════════════╝</div>
+                <div class="subtitle">256-Color ANSI Art Converter</div>
+                <div class="drop-zone" id="drop-zone">
+                    ┌─────────────────────────────┐
+                    │                             │
+                    │   Drop image here or click  │
+                    │   to browse (Ctrl+O)        │
+                    │                             │
+                    └─────────────────────────────┘
+                </div>
+                <div class="instructions">
+                    Supports: PNG, JPG, GIF, BMP, WebP &middot; Max 20MB
+                </div>
+            </div>
+
+            <!-- ANSI art viewport -->
+            <div id="viewport" style="display: none;">
+                <div id="ansi-canvas"></div>
+            </div>
+
+            <!-- Loading indicator -->
+            <div id="loading">
+                Rendering<span class="blink">_</span>
+            </div>
+        </div>
+
+        <!-- Status Bar -->
+        <div id="status-bar">
+            <div class="status-section">
+                <span class="status-item" id="status-file">No file loaded</span>
+            </div>
+            <div class="status-section">
+                <span class="status-item" id="status-dimensions"></span>
+                <span class="status-item" id="status-zoom"></span>
+                <span class="status-item" id="status-mode">Block</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden file input -->
+    <input type="file" id="file-input" accept="image/*">
+
+    <!-- About Dialog -->
+    <div class="dialog-overlay" id="dialog-about">
+        <div class="dialog-box">
+            <div class="dialog-title">About BBS Image Viewer</div>
+            <div class="dialog-body">
+                <pre style="text-align:center;">
+╔══════════════════════════════╗
+║   BBS Image Viewer v1.0     ║
+║                              ║
+║   256-Color ANSI Art Engine  ║
+║                              ║
+║   ░▒▓█ Block Character Mode  ║
+║   ASCII Density Ramp Mode    ║
+║                              ║
+║   (c) 2026                   ║
+╚══════════════════════════════╝
+                </pre>
+            </div>
+            <div class="dialog-buttons">
+                <button class="dos-button primary" data-action="close-dialog">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keyboard Help Dialog -->
+    <div class="dialog-overlay" id="dialog-keys">
+        <div class="dialog-box">
+            <div class="dialog-title">Keyboard Reference</div>
+            <div class="dialog-body" style="font-size: 12px; line-height: 1.6;">
+                <pre>
+  Ctrl+O .... Open image file
+  +/=  ...... Zoom in
+  -  ........ Zoom out
+  F5 ........ Fit to screen
+  Tab ....... Toggle block/ASCII mode
+  F1 ........ This help screen
+  Alt+X ..... Quit
+  Arrow keys  Scroll viewport
+                </pre>
+            </div>
+            <div class="dialog-buttons">
+                <button class="dos-button primary" data-action="close-dialog">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
